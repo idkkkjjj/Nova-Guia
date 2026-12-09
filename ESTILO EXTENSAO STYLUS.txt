@@ -1,0 +1,160 @@
+/* 1. ESTRUTURA PRINCIPAL E FUNDOS UNIVERSAIS */
+html, body, #gsr, #main, #cnt, #rcnt, #searchform, .sfbg, header, #appbar, #search, #center_col, #foot, #botstuff,
+.Vt1EGb, .FBq0Sd {
+    background: #000000 !important;
+    background-color: #000000 !important;
+}
+
+/* 2. VARIÁVEIS INTERNAS DO GOOGLE (FORÇA OLED) */
+* {
+    --center-abs-background: #000000 !important;
+    --ufb-background: #000000 !important;
+    --color-surface: #000000 !important;
+    --color-surface-variant: #000000 !important;
+    --background: #000000 !important;
+    --rhs-background: #000000 !important;
+}
+
+/* 3. LIMPEZA TOTAL DE CARDS, MENUS E SEÇÕES DA BUSCA */
+.g, .rhs, .lhs, .O8w0g, .VjDLBe, .f69bYd, .kp-blk, .LGOj1c, .ULSxyf, .CommercialProductCard,
+.Ww4FFb, .v3jT8c, .ifM9O, .gws-plugins-horizon-frontend__horizon-card, .yuRUbf, .TzHB6b, .g29S7c,
+.Lj9fsd, .LEvbyc, .hdtb-msb, .MUv1Hc, .q8U8ee, .JN79Gc, .mnr-c, .Z0LcW, .gL3YTe, .hdtb-mn-o, 
+.hdtb-mn-hd, .SUvYcb, .MgGgCc, .E2g9Zc, .t29S7c {
+    background: #000000 !important;
+    background-color: #000000 !important;
+}
+
+/* 4. BARRA DE PESQUISA INTERNA (APENAS A PÍLULA MANTÉM CONTORNO CINZA) */
+.RNNXgb {
+    background: #000000 !important;
+    background-color: #000000 !important;
+    box-shadow: none !important;
+    border: 1px solid #2d2e30 !important;
+    border-radius: 24px !important;
+}
+
+/* 5. CORREÇÃO DOS BOTÕES COM BORDAS QUADRADAS (TORNA TUDO TRANSPARENTE AO REDOR) */
+button, input[type="submit"], .Xb9wP, .Tg7o7b, .FA79be, .VfPpkd-Bz112c-LgbsSe,
+div[jsname] button, div[jscontroller] button, .RNNXgb div {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* 6. CORREÇÃO DO BOTÃO "MOSTRAR MAIS" E SEUS ELEMENTOS VIZINHOS */
+/* Destrói o linear-gradient cinza (#22242a) que vazava e passava do botão pelas laterais */
+.RDmXvc, div[data-lhoverlay], .LrrQLb {
+    background: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+/* Deixa o contêiner de trás do botão invisível para não ficar um fundo quadrado */
+.zNsLfb, .lACQkd {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Força a pílula do botão a ficar preta com o contorno cinza delicado */
+.in7vHe, button.in7vHe, .in7vHe .niO4u {
+    background-color: #000000 !important;
+    border: 1px solid #2d2e30 !important;
+    border-radius: 999rem !important;
+    box-shadow: none !important;
+}
+
+/* 7. REMOÇÃO DE LINHAS ESTRANHAS DO GOOGLE */
+.omFXYd, .KMCbD {
+    border-bottom: none !important;
+}
+
+/* 8. REMOÇÃO COMPLETA DE BORDAS E LINHAS DO TOPO (FORMULÁRIO, LOGO E PERFIL) */
+header, #searchform, .sfbg, [role="search"], .logobox, a:has(svg), div:has(> #logo),
+.cvid, .hdtb-msb, .O8w0g, .Lj9fsd, form#tsf, form.tsf, form[name="f"] {
+    border: none !important;
+    border-top: none !important;
+    border-bottom: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+/* 9. PINTA O MENU DE ABAS SUPERIOR DE PRETO PURO (SEM REMOVER) */
+.DZ13He, .YNk70c, .EjQTId, .P3mIxe, .Hw60ud, .GG4mbd, .beZ0tf, .O1uzAe, .olrp5b, .mTpL7c {
+    background: #000000 !important;
+    background-color: #000000 !important;
+    box-shadow: none !important;
+}
+
+.C6AK7c, .XVMlrc, .mXwfNd, [role="listitem"] {
+    background: #000000 !important;
+    background-color: #000000 !important;
+}
+
+/* 10. PINTA A BARRA LATERAL DO HISTÓRICO DO MODO IA DE PRETO PURO */
+.ho072b, .lfsUlf, .uUBTGc, .eMf8ze, .VhUDS, .MzMFZd, .Ipurxf, .VuzGSe {
+    background: #000000 !important;
+    background-color: #000000 !important;
+    box-shadow: none !important;
+    border-color: transparent !important;
+}
+
+button.L9tyXb, .OxKcRe, .uyk2W, .vqxIde.KPdTad, .DBNuff, .jlpHae {
+    background: #000000 !important;
+    background-color: #000000 !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* 11. PINTA A BARRA LATERAL COMPRIDA DO MODO IA POR INTEIRO E SEUS BOTÕES COESOS */
+.qEn1od, .mvFqIf, div[jsname="NlVIob"], .Dc33vc, .XeJWVd {
+    background: #000000 !important;
+    background-color: #000000 !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+.SbLVJc, .WGo98c, .nyAsPd, .w9S7c, .fAgG9c, .ONx74b, .UTNPFf, button[jsuid] {
+    background: #000000 !important;
+    background-color: #000000 !important;
+    border: 1px solid #2d2e30 !important;
+    border-radius: 100px !important;
+}
+
+/* 12. OCULTAÇÃO ABSOLUTA DE COMPONENTES FANTASMAS (xrOgrb E Zze5V) */
+div.xrOgrb, .xrOgrb, div.Zze5V, .Zze5V {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    width: 0 !important;
+}
+
+/* 13. ESTABILIZAÇÃO DE OVERLAYS SEM CORTAR CLIQUES */
+div.RDmXvc, .Jzkafd, .LrrQLb {
+    display: block !important;
+    visibility: visible !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+}
+/* 14. CORREÇÃO DO MENU SUSPENSO DE PESQUISA (AUTOCOMPLETE) E VARIÁVEIS CINZAS */
+.UUbT9, .aajZCb, .g3g5zb, .xtg78d {
+    background: #1b1b1f !important;
+    background-color: #1b1b1f !important;
+}
+
+/* Força as variáveis internas de superfície cinza do Google a mudarem para o tom desejado */
+* {
+    --color-surface-raw: 27, 27, 31 !important; /* Equivalente RGB para #1b1b1f */
+    --color-frame-background: #1b1b1f !important;
+}
+
+/* Garante que o fundo da caixa de sugestões não herde cores antigas */
+.erkvQe, .G43f7e {
+    background: #1b1b1f !important;
+    background-color: #1b1b1f !important;
+}

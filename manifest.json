@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "GOMORI NEW TAB",
+  "version": "1.9",
+  "description": "OMORI TAB",
+  "chrome_url_overrides": {
+    "newtab": "nova_guia.html"
+  },
+  "permissions": [
+    "tabs",
+    "activeTab"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "wallpapers/wallpaper.gif",
+        "icon.png"
+      ],
+      "matches": [
+        "<all_urls>"
+      ],
+      "host_permissions": [
+	"https://suggestqueries.google.com/*"
+      ]
+    }
+  ]
+}
