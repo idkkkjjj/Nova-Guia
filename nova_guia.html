@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Google</title>
+
+    <link rel="icon" type="image/png" href="icon.png" />
+
+    <link rel="apple-touch-icon" href="icon.png" />
+
+    <style>
+      @font-face {
+        font-family: "OMORI_GAME";
+
+        src: url("OMORI_GAME.ttf"), local("OMORI GAME");
+      }
+
+      html {
+        background-color: #000;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+
+        width: 100vw;
+        height: 100vh;
+
+        overflow: hidden;
+
+        background-color: #000;
+
+        background-image: url("wallpapers/wallpaper.gif");
+
+        background-size: contain;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+
+        font-family: Arial, sans-serif;
+        position: relative;
+      }
+
+      /* ESTÁTICA */
+
+      body::after {
+        content: "";
+
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+
+        opacity: 0.06;
+
+        position: fixed;
+
+        top: -50%;
+        left: -50%;
+
+        width: 200%;
+        height: 200%;
+
+        z-index: 1;
+
+        pointer-events: none;
+
+        animation: noiseAnimation 0.2s infinite;
+      }
+
+      @keyframes noiseAnimation {
+        0% {
+          transform: translate(0, 0);
+        }
+
+        10% {
+          transform: translate(-1%, -1%);
+        }
+
+        20% {
+          transform: translate(-2%, 1%);
+        }
+
+        30% {
+          transform: translate(1%, -2%);
+        }
+
+        40% {
+          transform: translate(-1%, 3%);
+        }
+
+        50% {
+          transform: translate(-2%, 1%);
+        }
+
+        60% {
+          transform: translate(1%, 3%);
+        }
+
+        70% {
+          transform: translate(2%, 1%);
+        }
+
+        80% {
+          transform: translate(-2%, -1%);
+        }
+
+        90% {
+          transform: translate(1%, 2%);
+        }
+
+        100% {
+          transform: translate(0, 0);
+        }
+      }
+
+      /* CONTAINER */
+
+      .container-topo {
+        position: absolute;
+
+        top: 10px;
+        left: 10px;
+
+        z-index: 10;
+
+        margin: 0;
+        padding: 0;
+
+        width: max-content;
+        height: max-content;
+
+        user-select: none;
+
+        cursor: grab;
+      }
+
+      .container-topo:active {
+        cursor: grabbing;
+      }
+
+      /* FORM */
+
+      .container-topo form {
+        margin: 0;
+        padding: 0;
+      }
+
+      .barra-wrap {
+        position: relative;
+      }
+
+      /* BARRA */
+
+      .barra-pesquisa {
+        display: block;
+
+        font-family: "OMORI_GAME", sans-serif;
+
+        padding: 10px 52px 10px 15px;
+
+        margin: 0;
+
+        width: 323px;
+        height: 26px;
+
+        border: 1px solid #333;
+
+        border-radius: 24px;
+
+        font-size: 22px;
+
+        outline: none;
+
+        box-sizing: content-box;
+
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+
+        background-color: rgba(20, 20, 20, 0.85);
+
+        color: #fff;
+
+        transition:
+          box-shadow 0.3s ease,
+          border-color 0.3s ease,
+          background-color 0.3s ease;
+
+        cursor: text;
+
+        animation: boil-3fps 1s steps(1) infinite;
+      }
+
+      .barra-pesquisa:hover,
+      .barra-pesquisa:focus {
+        box-shadow: 0 0 15px rgba(255, 255, 255, 0.15);
+
+        border-color: #555;
+
+        background-color: rgba(30, 30, 30, 0.95);
+      }
+
+      /* LENS */
+
+      .lens-btn {
+        position: absolute;
+
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+
+        z-index: 3;
+
+        width: 34px;
+        height: 34px;
+
+        padding: 0;
+        margin: 0;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border: none;
+        border-radius: 50%;
+
+        background: transparent;
+        color: #fff;
+
+        cursor: pointer;
+        outline: none;
+
+        transition: background-color 0.2s ease;
+
+        animation: boil-3fps 1s steps(1) infinite;
+      }
+
+      .lens-btn:hover,
+      .lens-btn.ativo {
+        background-color: rgba(255, 255, 255, 0.2);
+      }
+
+      .lens-btn svg {
+        width: 22px;
+        height: 22px;
+        display: block;
+      }
+
+      /* PAINEl LENS */
+
+      .lens-panel {
+        display: none;
+
+        position: absolute;
+
+        left: 0;
+
+        width: 100%;
+        box-sizing: border-box;
+
+        z-index: 30;
+
+        padding: 14px;
+
+        background-color: rgba(15, 15, 15, 0.96);
+        color: #fff;
+
+        border: 2px solid #fff;
+        box-shadow: 2px 2px 0 #000;
+
+        font-family: "OMORI_GAME", sans-serif;
+        font-size: 18px;
+
+        cursor: default;
+
+        overflow-y: auto;
+
+        animation: boil-3fps 1s steps(1) infinite;
+      }
+
+      .lens-panel.active {
+        display: block;
+      }
+
+      .painel-baixo .lens-panel {
+        top: 100%;
+        margin-top: 8px;
+      }
+
+      .painel-cima .lens-panel {
+        bottom: 100%;
+        margin-bottom: 8px;
+      }
+
+      .lens-drop {
+        border: 2px dashed #888;
+
+        padding: 18px 12px;
+
+        text-align: center;
+        line-height: 1.3;
+
+        cursor: pointer;
+
+        transition:
+          border-color 0.2s ease,
+          background-color 0.2s ease;
+      }
+
+      .lens-drop.dragover {
+        border-color: #fff;
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+
+      .lens-drop svg {
+        width: 48px;
+        height: 48px;
+        margin-bottom: 8px;
+      }
+
+      .lens-link {
+        color: #9ec1ff;
+        text-decoration: underline;
+      }
+
+      .lens-ou {
+        text-align: center;
+
+        margin: 10px 0;
+
+        font-size: 16px;
+        color: #aaa;
+      }
+
+      .lens-url-row {
+        display: flex;
+        gap: 8px;
+      }
+
+      #lensUrlInput {
+        flex: 1;
+        min-width: 0;
+
+        box-sizing: border-box;
+
+        font-family: "OMORI_GAME", sans-serif;
+        font-size: 18px;
+
+        padding: 6px 10px;
+
+        background-color: rgba(30, 30, 30, 0.9);
+        color: #fff;
+
+        border: 2px solid #fff;
+        border-radius: 0;
+
+        outline: none;
+
+        user-select: text;
+        -webkit-user-select: text;
+      }
+
+      #lensUrlInput::placeholder {
+        color: #999;
+      }
+
+      /* SUGESTÕES / HISTÓRICO */
+
+      .sug-panel {
+        display: none;
+        flex-direction: column;
+
+        position: absolute;
+        left: 0;
+
+        width: 100%;
+        box-sizing: border-box;
+
+        z-index: 31;
+
+        padding: 6px;
+
+        overflow-y: auto;
+
+        background-color: rgba(15, 15, 15, 0.96);
+        color: #fff;
+
+        border: 2px solid #fff;
+        box-shadow: 2px 2px 0 #000;
+
+        font-family: "OMORI_GAME", sans-serif;
+        font-size: 20px;
+
+        cursor: default;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+
+      .sug-panel.aberto {
+        display: flex;
+      }
+
+      .painel-baixo .sug-panel {
+        top: 100%;
+        margin-top: 8px;
+      }
+
+      .painel-cima .sug-panel {
+        bottom: 100%;
+        margin-bottom: 8px;
+        flex-direction: column-reverse;
+      }
+
+      .sug-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        flex-shrink: 0;
+
+        padding: 6px 8px;
+
+        cursor: pointer;
+      }
+
+      .sug-item:hover,
+      .sug-item.sel {
+        background-color: #fff;
+        color: #000;
+      }
+
+      .sug-ico {
+        flex-shrink: 0;
+        width: 20px;
+        height: 20px;
+        display: block;
+        opacity: 0.8;
+      }
+
+      .sug-txt {
+        flex: 1;
+        min-width: 0;
+
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .sug-txt b {
+        font-weight: bold;
+      }
+
+      .sug-del {
+        flex-shrink: 0;
+
+        font-family: inherit;
+        font-size: 16px;
+
+        padding: 2px 6px;
+
+        background: transparent;
+        color: inherit;
+
+        border: none;
+        opacity: 0.7;
+
+        cursor: pointer;
+      }
+
+      .sug-del:hover {
+        opacity: 1;
+        text-decoration: underline;
+      }
+
+      .sug-aviso {
+        padding: 6px 8px;
+
+        font-size: 15px;
+        color: #999;
+      }
+
+      /* LOGO */
+
+      .logo-google {
+        position: absolute;
+
+        font-family: "OMORI_GAME", sans-serif;
+
+        font-size: 72px;
+
+        font-weight: bold;
+
+        padding: 5px 0;
+
+        margin: 0;
+
+        color: #fff;
+
+        line-height: 1;
+
+        white-space: nowrap;
+
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+
+        user-select: none;
+
+        -webkit-user-select: none;
+
+        pointer-events: none;
+
+        z-index: 20;
+
+        transition:
+          left 0.15s ease,
+          top 0.15s ease,
+          bottom 0.15s ease,
+          margin-top 0.15s ease,
+          margin-bottom 0.15s ease,
+          transform 0.15s ease;
+
+        /* Efeito OMORI */
+        animation: boil-3fps 1s steps(1) infinite;
+      }
+
+      /* =========================
+           LOGO EMBAIXO
+           ========================= */
+
+      .logo-baixo .logo-google {
+        top: 100%;
+        bottom: auto;
+
+        margin-top: 10px;
+      }
+
+      /* LOGO CIMA */
+
+      .logo-cima .logo-google {
+        top: auto;
+        bottom: 100%;
+
+        margin-bottom: 10px;
+      }
+
+      /* =========================
+           LOGO COM PAINEL ABERTO
+           sobe pro topo e nunca fica por baixo do painel;
+           --logo-push = altura do painel quando ele abre pra cima
+           ========================= */
+
+      .container-topo.painel-aberto .logo-google {
+        top: auto;
+        bottom: 100%;
+
+        margin-top: 0;
+        margin-bottom: calc(10px + var(--logo-push, 0px));
+      }
+
+      /* sem espaço em cima da barra: o logo vai pra baixo do painel */
+      .container-topo.painel-aberto.logo-sob-painel .logo-google {
+        top: 100%;
+        bottom: auto;
+
+        margin-bottom: 0;
+        margin-top: calc(10px + var(--logo-push, 0px));
+      }
+
+      /* LOGO ESQUERDA */
+
+      .alinhamento-esquerda .logo-google {
+        left: 0;
+        right: auto;
+
+        transform: none;
+      }
+
+      /* LOGO CENTRO */
+
+      .alinhamento-centro .logo-google {
+        left: 50%;
+        right: auto;
+
+        transform: translateX(-50%);
+      }
+
+      /* LOGO DIREITA */
+
+      .alinhamento-direita .logo-google {
+        left: auto;
+        right: 0;
+
+        transform: none;
+      }
+
+      /* BOTÃO MÚSICA */
+
+      .audio-controller {
+        position: absolute;
+
+        bottom: 20px;
+        left: 20px;
+
+        z-index: 10;
+      }
+
+      /* BOTÃO PERSONALIZAR */
+
+      .custom-controller {
+        position: absolute;
+
+        bottom: 20px;
+        right: 20px;
+
+        z-index: 10;
+      }
+
+      /* BOTÕES */
+
+      .btn-omori {
+        position: relative;
+
+        z-index: 2;
+
+        font-family: "OMORI_GAME", sans-serif;
+
+        font-size: 18px;
+
+        background-color: rgba(15, 15, 15, 0.85);
+
+        color: #fff;
+
+        border: 2px solid #fff;
+
+        padding: 6px 14px;
+
+        cursor: pointer;
+
+        border-radius: 0;
+
+        box-shadow: 2px 2px 0 #000;
+
+        user-select: none;
+
+        outline: none;
+
+        transition: all 0.2s ease;
+
+        /* Efeito OMORI */
+        animation: boil-3fps 1s steps(1) infinite;
+      }
+
+      .btn-omori:hover {
+        background-color: #fff;
+
+        color: #000;
+      }
+
+      /* INPUT */
+
+      #fileInput {
+        display: none;
+      }
+
+      /* LINE BOIL 3 FPS */
+
+      @keyframes boil-3fps {
+        0% {
+          filter: url(#boil-frame-1);
+        }
+
+        33.33% {
+          filter: url(#boil-frame-2);
+        }
+
+        66.66% {
+          filter: url(#boil-frame-3);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container-topo logo-baixo alinhamento-centro" id="containerTopo">
+      <form id="searchForm" action="https://google.com/search" method="GET">
+        <div class="barra-wrap">
+          <input
+            type="text"
+            id="searchInput"
+            name="q"
+            class="barra-pesquisa"
+            autofocus
+            autocomplete="off"
+            placeholder="Pesquisar no Google"
+          />
+
+          <button
+            type="button"
+            class="lens-btn"
+            id="lensBtn"
+            title="Pesquisar com o Google Lens"
+            aria-label="Pesquisar com o Google Lens"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3" />
+              <circle cx="12" cy="12" r="3.5" />
+            </svg>
+          </button>
+        </div>
+      </form>
+
+      <div class="sug-panel" id="sugPanel"></div>
+
+      <div class="lens-panel" id="lensDropdownMenu">
+        <div class="lens-drop" id="lensDropZone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="1" />
+            <circle cx="9" cy="10" r="1.6" />
+            <path d="M3 17l5-5 4 4 3-3 6 6" />
+          </svg>
+          <div>Arraste uma imagem para cá ou <span class="lens-link">faça upload de um arquivo</span></div>
+        </div>
+
+        <div class="lens-ou">OU</div>
+
+        <div class="lens-url-row">
+          <input type="text" id="lensUrlInput" autocomplete="off" placeholder="Cole o link de uma imagem" />
+          <button type="button" class="btn-omori" id="lensUrlBtn">Pesquisar</button>
+        </div>
+      </div>
+
+      <div class="logo-google" id="logoGoogle">Google</div>
+    </div>
+
+    <!-- envio de arquivo pro Google Lens (abre em nova aba) -->
+    <form
+      id="lensHiddenForm"
+      action="https://lens.google.com/v3/upload"
+      method="POST"
+      enctype="multipart/form-data"
+      target="_blank"
+      hidden
+    >
+      <input type="file" id="lensHiddenFileInput" name="encoded_image" accept="image/*" />
+    </form>
+
+    <div class="audio-controller">
+      <button class="btn-omori" id="muteBtn">MUTAR MUSICA</button>
+    </div>
+
+    <div class="custom-controller">
+      <button class="btn-omori" id="customBtn" type="button">PERSONALIZAR</button>
+
+      <input type="file" id="fileInput" accept="image/*" />
+    </div>
+
+    <audio id="bgMusic" src="musica.mp3" autoplay loop></audio>
+
+    <svg style="position: absolute; width: 0; height: 0" aria-hidden="true">
+      <defs>
+        <filter id="boil-frame-1">
+          <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" result="noise" seed="15" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+
+        <filter id="boil-frame-2">
+          <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" result="noise" seed="73" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="G" yChannelSelector="B" />
+        </filter>
+
+        <filter id="boil-frame-3">
+          <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" result="noise" seed="142" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="B" yChannelSelector="R" />
+        </filter>
+      </defs>
+    </svg>
+
+    <script src="script.js?v=6"></script>
+  </body>
+</html>
